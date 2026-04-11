@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChronoVault | Contact Us</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+.contact-section{padding:80px 80px 100px;display:grid;grid-template-columns:1.3fr 0.7fr;gap:60px;}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:48px;}
+.contact-form h3{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--white);margin-bottom:8px;}
+.contact-form p{color:var(--muted);font-size:14px;margin-bottom:30px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:16px;}
+.form-group.full{grid-column:span 2;}
+.form-group label{display:block;font-size:12px;letter-spacing:1px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 18px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .3s;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group textarea{resize:none;height:130px;}
+.contact-info{display:flex;flex-direction:column;gap:24px;}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;}
+.info-card h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:16px;}
+.info-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;}
+.info-icon{width:38px;height:38px;border-radius:10px;background:rgba(201,168,76,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px;flex-shrink:0;}
+.info-text strong{display:block;font-size:13px;color:var(--white);margin-bottom:2px;}
+.info-text span{font-size:13px;color:var(--muted);}
+.map-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.map-card iframe{width:100%;height:220px;border:none;display:block;filter:grayscale(0.7) invert(1);}
+@media(max-width:1024px){.contact-section{grid-template-columns:1fr;padding:60px 40px;}.form-grid{grid-template-columns:1fr;}.form-group.full{grid-column:1;}}
+@media(max-width:768px){.contact-section{padding:50px 24px;}.contact-form{padding:30px;}}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<header>
+  <a href="index.html" class="logo">
+    <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#c9a84c" stroke-width="1.5"/><circle cx="16" cy="16" r="8" stroke="#c9a84c" stroke-width="1"/><line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+    ChronoVault
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html">Blog</a>
+    <a href="social.html">Social</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="email.html" class="nav-cta">Newsletter</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="heritage.html">Heritage</a>
+  <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="social.html">Social Media</a>
+  <a href="contact.html" class="active">Contact</a><a href="email.html">Newsletter</a>
+</div>
+
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600');margin-top:76px;">
+  <div class="page-hero-content">
+    <h2>Get In <em>Touch</em></h2>
+    <p>Our concierge team is here to help you find the perfect timepiece</p>
+  </div>
+</section>
+
+<div class="stats-bar reveal" style="grid-template-columns:repeat(3,1fr);">
+  <div class="stat-item"><div class="num">24/7</div><p>Concierge Support</p></div>
+  <div class="stat-item"><div class="num counter" data-target="4" data-suffix="hr">0</div><p>Average Response Time</p></div>
+  <div class="stat-item"><div class="num counter" data-target="98" data-suffix="%">0</div><p>Satisfaction Rate</p></div>
+</div>
+
+<section class="contact-section">
+  <div class="contact-form reveal-left">
+    <h3>Send a Message</h3>
+    <p>Whether it's a question about our collection or a bespoke enquiry — we'd love to hear from you.</p>
+    <form>
+      <div class="form-grid">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Arjun"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Mehta"/></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="arjun@email.com"/></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"/></div>
+        <div class="form-group full"><label>Subject</label>
+          <select><option value="">Select a subject...</option><option>Watch Enquiry</option><option>Order Support</option><option>Bespoke Commission</option><option>Press & Media</option><option>Other</option></select>
+        </div>
+        <div class="form-group full"><label>Message</label><textarea placeholder="Tell us how we can help..."></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px;"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </form>
+  </div>
+  <div class="contact-info reveal-right">
+    <div class="info-card">
+      <h4>Visit Our Boutique</h4>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-location-dot"></i></div><div class="info-text"><strong>Address</strong><span>ChronoVault Boutique, Bandra West, Mumbai 400050</span></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-phone"></i></div><div class="info-text"><strong>Phone</strong><span>+91 98765 43210</span></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-envelope"></i></div><div class="info-text"><strong>Email</strong><span>hello@chronovault.com</span></div></div>
+      <div class="info-item"><div class="info-icon"><i class="fas fa-clock"></i></div><div class="info-text"><strong>Hours</strong><span>Mon–Sat: 10 AM – 7 PM</span></div></div>
+    </div>
+    <div class="map-card">
+      <iframe src="https://www.google.com/maps?q=Bandra+West+Mumbai&output=embed" title="Map"></iframe>
+    </div>
+    <div class="info-card" style="background:linear-gradient(135deg,#1a1612,#141414);border-color:rgba(201,168,76,.3);">
+      <h4>Follow Us</h4>
+      <div class="footer-social" style="margin-top:0;">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:block;">ChronoVault</a>
+      <p>Precision-crafted luxury watches for those who understand that time is the ultimate currency.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="collection.html">Classic Heritage</a></li><li><a href="collection.html">Sport Chronograph</a></li><li><a href="collection.html">Luxury Edition</a></li><li><a href="collection.html">Midnight Series</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="heritage.html">Our Heritage</a></li><li><a href="blog.html">Journal</a></li><li><a href="social.html">Social Media</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Customer Service</a></li><li><a href="#">Warranty Info</a></li><li><a href="#">Shipping Policy</a></li><li><a href="email.html">Newsletter</a></li><li><a href="mobile.html">Mobile Experience</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChronoVault Watches — All Rights Reserved</span>
+    <span>Crafted with precision in Mumbai, India</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

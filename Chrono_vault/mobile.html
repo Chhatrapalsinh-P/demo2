@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChronoVault | Mobile Experience</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+.mobile-hero{padding:80px;background:linear-gradient(135deg,var(--card) 0%,var(--dark) 100%);border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:76px;}
+.mobile-hero h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);color:var(--white);margin-bottom:16px;}
+.mobile-hero h2 em{color:var(--gold);font-style:italic;}
+.mobile-hero p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:28px;}
+.mobile-mockup{text-align:center;}
+.mobile-mockup img{max-width:320px;width:100%;border-radius:32px;box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 1px var(--border);}
+.mobile-features{padding:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.mobile-feat-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px;text-align:center;}
+.mobile-feat-card .icon{width:60px;height:60px;border-radius:16px;background:rgba(201,168,76,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);margin:0 auto 20px;}
+.mobile-feat-card h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:10px;}
+.mobile-feat-card p{font-size:13px;color:var(--muted);line-height:1.7;}
+.sms-section{padding:80px;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.sms-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.sms-stat{background:rgba(201,168,76,.08);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;}
+.sms-stat .big{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--gold);line-height:1;}
+.sms-stat p{font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:1px;}
+@media(max-width:1024px){.mobile-hero,.sms-section{grid-template-columns:1fr;padding:60px 40px;}.mobile-features{grid-template-columns:1fr;padding:60px 40px;}}
+@media(max-width:768px){.mobile-hero,.sms-section,.mobile-features{padding:50px 24px;}}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<header>
+  <a href="index.html" class="logo">
+    <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#c9a84c" stroke-width="1.5"/><circle cx="16" cy="16" r="8" stroke="#c9a84c" stroke-width="1"/><line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+    ChronoVault
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html">Blog</a>
+    <a href="social.html">Social</a>
+    <a href="contact.html">Contact</a>
+    <a href="email.html" class="nav-cta">Newsletter</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="heritage.html">Heritage</a>
+  <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="social.html">Social Media</a>
+  <a href="contact.html">Contact</a><a href="email.html">Newsletter</a>
+</div>
+
+<section class="mobile-hero">
+  <div class="reveal-left">
+    <span style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;">Mobile Marketing</span>
+    <h2>ChronoVault<br/><em>On the Go</em></h2>
+    <p>Our mobile-first experience brings the luxury boutique to your smartphone. Browse, discover, and purchase — all within a beautifully optimised mobile experience designed for discerning collectors.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="#" class="btn btn-gold"><i class="fab fa-apple"></i> App Store</a>
+      <a href="#" class="btn btn-outline"><i class="fab fa-google-play"></i> Google Play</a>
+    </div>
+  </div>
+  <div class="mobile-mockup reveal-right">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="ChronoVault Mobile"/>
+  </div>
+</section>
+
+<section class="mobile-features">
+  <div class="mobile-feat-card reveal">
+    <div class="icon"><i class="fas fa-location-dot"></i></div>
+    <h4>Location-Based Offers</h4>
+    <p>Receive exclusive deals and event invitations when you're near our boutique. Personalised notifications within a 1-mile radius.</p>
+  </div>
+  <div class="mobile-feat-card reveal">
+    <div class="icon"><i class="fas fa-qrcode"></i></div>
+    <h4>QR Code Discovery</h4>
+    <p>Scan QR codes on our packaging, displays, and ads to unlock exclusive content, authentication certificates, and loyalty rewards.</p>
+  </div>
+  <div class="mobile-feat-card reveal">
+    <div class="icon"><i class="fas fa-bell"></i></div>
+    <h4>Push Notifications</h4>
+    <p>Progressive web technology ensures you're always first to know about limited drops, restocks, and private sale events.</p>
+  </div>
+  <div class="mobile-feat-card reveal">
+    <div class="icon"><i class="fas fa-mobile-screen"></i></div>
+    <h4>In-App Shopping</h4>
+    <p>Browse our full collection with 360° watch views, AR try-on technology, and one-tap checkout from any device.</p>
+  </div>
+  <div class="mobile-feat-card reveal">
+    <div class="icon"><i class="fas fa-gamepad"></i></div>
+    <h4>Gamified Loyalty</h4>
+    <p>Earn ChronoPoints with every interaction — browsing, sharing, reviewing, and purchasing. Redeem for exclusive rewards.</p>
+  </div>
+  <div class="mobile-feat-card reveal">
+    <div class="icon"><i class="fas fa-comments"></i></div>
+    <h4>Live Chat Support</h4>
+    <p>Connect instantly with our concierge team via in-app chat. Average response time under 4 minutes — 24 hours a day.</p>
+  </div>
+</section>
+
+<section class="sms-section">
+  <div class="reveal-left">
+    <span style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;">SMS Campaigns</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--white);margin-bottom:16px;">Reach <em>Instantly</em></h2>
+    <p style="color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:20px;">SMS marketing achieves extraordinary engagement because it creates immediacy. Our targeted SMS campaigns inform subscribers about flash sales, new arrivals, and appointment reminders — read within 3 minutes of sending.</p>
+    <p style="color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:28px;">Combined with our email marketing strategy, SMS acts as a powerful reminder channel — catching those who didn't open their inbox.</p>
+    <a href="email.html" class="btn btn-gold">Join SMS & Email</a>
+  </div>
+  <div class="sms-stats reveal-right">
+    <div class="sms-stat"><div class="big">98%</div><p>SMS Open Rate</p></div>
+    <div class="sms-stat"><div class="big">45%</div><p>Response Rate</p></div>
+    <div class="sms-stat"><div class="big">3min</div><p>Avg Read Time</p></div>
+    <div class="sms-stat"><div class="big">4×</div><p>Better Than Email Alone</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:block;">ChronoVault</a>
+      <p>Precision-crafted luxury watches for those who understand that time is the ultimate currency.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="collection.html">Classic Heritage</a></li><li><a href="collection.html">Sport Chronograph</a></li><li><a href="collection.html">Luxury Edition</a></li><li><a href="collection.html">Midnight Series</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="heritage.html">Our Heritage</a></li><li><a href="blog.html">Journal</a></li><li><a href="social.html">Social Media</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Customer Service</a></li><li><a href="#">Warranty Info</a></li><li><a href="#">Shipping Policy</a></li><li><a href="email.html">Newsletter</a></li><li><a href="mobile.html">Mobile Experience</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChronoVault Watches — All Rights Reserved</span>
+    <span>Crafted with precision in Mumbai, India</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

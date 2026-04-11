@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChronoVault | Gallery</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+.gallery-section{padding:70px 80px 100px;}
+.masonry{columns:3 280px;column-gap:20px;}
+.gallery-item{break-inside:avoid;margin-bottom:20px;position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--border);cursor:pointer;}
+.gallery-item img{width:100%;display:block;transition:transform 0.6s cubic-bezier(.17,.67,.83,.67);}
+.gallery-item:hover img{transform:scale(1.1);}
+.gallery-item .g-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;opacity:0;transition:opacity 0.4s;}
+.gallery-item:hover .g-overlay{opacity:1;}
+.g-overlay span{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);}
+.g-overlay small{font-size:12px;color:rgba(232,224,208,.65);}
+@media(max-width:768px){.gallery-section{padding:50px 24px 60px;}.masonry{columns:2;}}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<header>
+  <a href="index.html" class="logo">
+    <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#c9a84c" stroke-width="1.5"/><circle cx="16" cy="16" r="8" stroke="#c9a84c" stroke-width="1"/><line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+    ChronoVault
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="blog.html">Blog</a>
+    <a href="social.html">Social</a>
+    <a href="contact.html">Contact</a>
+    <a href="email.html" class="nav-cta">Newsletter</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="heritage.html">Heritage</a>
+  <a href="gallery.html" class="active">Gallery</a><a href="blog.html">Blog</a><a href="social.html">Social Media</a>
+  <a href="contact.html">Contact</a><a href="email.html">Newsletter</a>
+</div>
+
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1600');margin-top:76px;">
+  <div class="page-hero-content">
+    <h2>Watch <em>Gallery</em></h2>
+    <p>A visual journey through precision and craftsmanship</p>
+  </div>
+</section>
+
+<div class="filters" style="padding:50px 80px 20px;">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="classic">Classic</button>
+  <button class="filter-btn" data-filter="sport">Sport</button>
+  <button class="filter-btn" data-filter="luxury">Luxury</button>
+</div>
+
+<section class="gallery-section">
+  <div class="masonry">
+    <div class="gallery-item reveal" data-category="classic"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Heritage Leather"/><div class="g-overlay"><span>Heritage Leather</span><small>Classic Collection</small></div></div>
+    <div class="gallery-item reveal" data-category="sport"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=600" alt="Sport Chrono"/><div class="g-overlay"><span>Velocity Chrono</span><small>Sport Collection</small></div></div>
+    <div class="gallery-item reveal" data-category="luxury"><img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600" alt="Luxury Gold"/><div class="g-overlay"><span>Aurum Gold</span><small>Luxury Collection</small></div></div>
+    <div class="gallery-item reveal" data-category="classic"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600" alt="Steel Royale"/><div class="g-overlay"><span>Steel Royale</span><small>Classic Collection</small></div></div>
+    <div class="gallery-item reveal" data-category="classic"><img src="https://images.unsplash.com/photo-1511381939415-c1c9aee60d2a?w=600" alt="Vintage Dial"/><div class="g-overlay"><span>Vintage Dial</span><small>Heritage Line</small></div></div>
+    <div class="gallery-item reveal" data-category="luxury"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600" alt="Midnight Black"/><div class="g-overlay"><span>Midnight Eclipse</span><small>Midnight Series</small></div></div>
+    <div class="gallery-item reveal" data-category="sport"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Precision Sport"/><div class="g-overlay"><span>Precision Sport</span><small>Sport Collection</small></div></div>
+    <div class="gallery-item reveal" data-category="luxury"><img src="https://images.unsplash.com/photo-1556228724-4fda3dfe2a9b?w=600" alt="Atelier"/><div class="g-overlay"><span>The Atelier</span><small>Behind The Scenes</small></div></div>
+  </div>
+  <div style="text-align:center;margin-top:60px;">
+    <a href="https://chronovault123.blogspot.com/2026/01/chronovault.html" target="_blank" class="btn btn-outline"><i class="fas fa-blog"></i> Visit Our Blogger</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:block;">ChronoVault</a>
+      <p>Precision-crafted luxury watches for those who understand that time is the ultimate currency.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="collection.html">Classic Heritage</a></li><li><a href="collection.html">Sport Chronograph</a></li><li><a href="collection.html">Luxury Edition</a></li><li><a href="collection.html">Midnight Series</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="heritage.html">Our Heritage</a></li><li><a href="blog.html">Journal</a></li><li><a href="social.html">Social Media</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Customer Service</a></li><li><a href="#">Warranty Info</a></li><li><a href="#">Shipping Policy</a></li><li><a href="email.html">Newsletter</a></li><li><a href="mobile.html">Mobile Experience</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChronoVault Watches — All Rights Reserved</span>
+    <span>Crafted with precision in Mumbai, India</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

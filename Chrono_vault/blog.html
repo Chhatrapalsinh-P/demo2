@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChronoVault | Journal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+.blog-grid{display:grid;grid-template-columns:2fr 1fr;gap:50px;padding:80px 80px 100px;}
+.blog-main{}
+.blog-post{margin-bottom:60px;padding-bottom:60px;border-bottom:1px solid var(--border);}
+.blog-post:last-child{border-bottom:none;}
+.post-meta{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.post-category{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);padding:4px 14px;border-radius:20px;}
+.post-date{font-size:12px;color:var(--muted);}
+.blog-post img{width:100%;border-radius:16px;margin-bottom:24px;height:280px;object-fit:cover;}
+.blog-post h2{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--white);margin-bottom:14px;line-height:1.2;}
+.blog-post p{color:var(--muted);font-size:14px;line-height:1.85;margin-bottom:20px;}
+.blog-sidebar{position:sticky;top:100px;}
+.sidebar-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:28px;}
+.sidebar-card h4{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:20px;}
+.sidebar-card ul{list-style:none;}
+.sidebar-card ul li{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);}
+.sidebar-card ul li:last-child{border:none;}
+.sidebar-card ul li a{color:var(--muted);text-decoration:none;transition:color .3s;}
+.sidebar-card ul li a:hover{color:var(--gold);}
+.sidebar-search{display:flex;gap:10px;}
+.sidebar-search input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;}
+.highlight-quote{background:var(--card);border-left:3px solid var(--gold);padding:24px 28px;border-radius:0 12px 12px 0;margin:30px 0;}
+.highlight-quote p{font-style:italic;color:var(--text);font-size:15px;line-height:1.7;}
+@media(max-width:1024px){.blog-grid{grid-template-columns:1fr;padding:60px 40px;}}
+@media(max-width:768px){.blog-grid{padding:50px 24px;}}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<header>
+  <a href="index.html" class="logo">
+    <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#c9a84c" stroke-width="1.5"/><circle cx="16" cy="16" r="8" stroke="#c9a84c" stroke-width="1"/><line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+    ChronoVault
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html" class="active">Blog</a>
+    <a href="social.html">Social</a>
+    <a href="contact.html">Contact</a>
+    <a href="email.html" class="nav-cta">Newsletter</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="heritage.html">Heritage</a>
+  <a href="gallery.html">Gallery</a><a href="blog.html" class="active">Blog</a><a href="social.html">Social Media</a>
+  <a href="contact.html">Contact</a><a href="email.html">Newsletter</a>
+</div>
+
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1600');margin-top:76px;">
+  <div class="page-hero-content">
+    <h2>The <em>Journal</em></h2>
+    <p>Stories, insights, and the art of timekeeping</p>
+  </div>
+</section>
+
+<div class="blog-grid">
+  <main class="blog-main">
+    <article class="blog-post reveal">
+      <div class="post-meta">
+        <span class="post-category">Craftsmanship</span>
+        <span class="post-date">January 15, 2026</span>
+      </div>
+      <img src="https://images.unsplash.com/photo-1556228724-4fda3dfe2a9b?w=800" alt="Craftsmanship"/>
+      <h2>The Philosophy Behind ChronoVault: Precision as an Art Form</h2>
+      <p>ChronoVault Watches was founded on a single belief: time is the most valuable asset we own. Every piece we design reflects precision, craftsmanship, and a dedication to timeless elegance that refuses to follow fleeting trends.</p>
+      <div class="highlight-quote"><p>"A ChronoVault watch isn't worn to tell time — it's worn to define it."</p></div>
+      <p>Our watches are not accessories — they are statements. Built with premium materials and engineered movements, each model is designed to endure both trends and time itself. The artisans in our atelier spend an average of 38 hours on each timepiece.</p>
+      <a href="#" class="btn btn-outline btn-sm">Continue Reading <i class="fas fa-arrow-right"></i></a>
+    </article>
+
+    <article class="blog-post reveal">
+      <div class="post-meta">
+        <span class="post-category">Digital Marketing</span>
+        <span class="post-date">February 3, 2026</span>
+      </div>
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" alt="Watch Marketing"/>
+      <h2>How ChronoVault Built Its Digital Presence: A Modern Luxury Strategy</h2>
+      <p>In an era where digital marketing drives discovery, ChronoVault embraced a multi-channel approach — leveraging SEO, content marketing, influencer partnerships, and social media to reach watch enthusiasts globally.</p>
+      <p>Our strategy combines long-form educational content (like this article) with short-form video marketing on Instagram Reels and YouTube, creating a full-funnel experience from awareness to purchase. Video marketing, as we've discovered, converts 3x better than static content for luxury goods.</p>
+      <a href="social.html" class="btn btn-outline btn-sm">Our Social Strategy <i class="fas fa-arrow-right"></i></a>
+    </article>
+
+    <article class="blog-post reveal">
+      <div class="post-meta">
+        <span class="post-category">Collector's Guide</span>
+        <span class="post-date">March 1, 2026</span>
+      </div>
+      <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800" alt="Sport Watch"/>
+      <h2>Why Watch Enthusiasts Are Choosing ChronoVault Over Swiss Imports</h2>
+      <p>Watch collectors appreciate ChronoVault for its uncompromising standards, limited production runs, and meticulous attention to detail. Each timepiece undergoes 72-hour testing across temperature, pressure, and magnetic resistance conditions.</p>
+      <p>Owning a ChronoVault watch means joining a community that values heritage, innovation, and the art of horology — where every tick is a reminder that craftsmanship never goes out of style.</p>
+      <a href="collection.html" class="btn btn-outline btn-sm">View the Collection <i class="fas fa-arrow-right"></i></a>
+    </article>
+  </main>
+
+  <aside class="blog-sidebar">
+    <div class="sidebar-card reveal">
+      <h4>Search</h4>
+      <div class="sidebar-search">
+        <input type="text" placeholder="Search articles..."/>
+        <button class="btn btn-gold btn-sm"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+    <div class="sidebar-card reveal">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Craftsmanship (8)</a></li>
+        <li><a href="#">Digital Marketing (4)</a></li>
+        <li><a href="#">Collector's Guide (6)</a></li>
+        <li><a href="#">Behind the Scenes (3)</a></li>
+        <li><a href="#">New Releases (5)</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-card reveal">
+      <h4>Latest Drops</h4>
+      <ul>
+        <li><a href="#">Midnight Eclipse — New Drop</a></li>
+        <li><a href="#">Aurum Platinum Edition</a></li>
+        <li><a href="#">Heritage 1958 Reissue</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-card reveal" style="background:linear-gradient(135deg,#1a1612,#141414);border-color:rgba(201,168,76,.3);">
+      <h4>Newsletter</h4>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Get new articles delivered to your inbox.</p>
+      <form>
+        <input type="email" placeholder="Your email" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;margin-bottom:10px;"/>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">Subscribe</button>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:block;">ChronoVault</a>
+      <p>Precision-crafted luxury watches for those who understand that time is the ultimate currency.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="collection.html">Classic Heritage</a></li><li><a href="collection.html">Sport Chronograph</a></li><li><a href="collection.html">Luxury Edition</a></li><li><a href="collection.html">Midnight Series</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="heritage.html">Our Heritage</a></li><li><a href="blog.html">Journal</a></li><li><a href="social.html">Social Media</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Customer Service</a></li><li><a href="#">Warranty Info</a></li><li><a href="#">Shipping Policy</a></li><li><a href="email.html">Newsletter</a></li><li><a href="mobile.html">Mobile Experience</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChronoVault Watches — All Rights Reserved</span>
+    <span>Crafted with precision in Mumbai, India</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

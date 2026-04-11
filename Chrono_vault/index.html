@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ChronoVault — Luxury timepieces crafted for elegance, precision and legacy."/>
+  <meta name="keywords" content="luxury watches, chronograph, heritage watches, premium timepieces"/>
+  <meta property="og:title" content="ChronoVault | Luxury Watches"/>
+  <title>ChronoVault | Luxury Watches — Time, Perfected</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .main-hero {
+      height: 100vh; margin-top: 76px;
+      background: linear-gradient(to bottom right, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.35) 70%),
+        url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600') center/cover no-repeat;
+      display: flex; align-items: center; padding: 0 80px;
+      position: relative; overflow: hidden;
+    }
+    .main-hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:180px; background: linear-gradient(to top, var(--black), transparent); }
+    .hero-content { position:relative; z-index:2; max-width:680px; }
+    .hero-eyebrow { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:flex; align-items:center; gap:14px; }
+    .hero-eyebrow::before { content:''; width:40px; height:1px; background:var(--gold); }
+    .hero-content h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(56px,7vw,96px); font-weight:700; line-height:0.95; color:var(--white); margin-bottom:24px; }
+    .hero-content h1 em { color:var(--gold); font-style:italic; }
+    .hero-content p { font-size:17px; line-height:1.75; color:rgba(232,224,208,0.75); max-width:500px; margin-bottom:40px; }
+    .hero-actions { display:flex; gap:16px; flex-wrap:wrap; }
+    .hero-scroll { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--muted); font-size:11px; letter-spacing:3px; text-transform:uppercase; }
+    .hero-scroll-line { width:1px; height:50px; background:linear-gradient(to bottom, var(--gold), transparent); animation:scrollLine 2s ease-in-out infinite; }
+    @keyframes scrollLine { 0%,100%{height:50px;opacity:1} 50%{height:80px;opacity:0.5} }
+
+    .featured-strip { background:var(--card); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:22px 80px; display:flex; align-items:center; gap:50px; overflow:hidden; }
+    .strip-label { font-size:11px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; white-space:nowrap; }
+    .strip-divider { width:1px; height:26px; background:var(--border); flex-shrink:0; }
+    .strip-items { display:flex; gap:40px; }
+    .strip-item { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text); white-space:nowrap; }
+    .strip-item i { color:var(--gold); font-size:14px; }
+
+    .categories { padding:100px 80px; }
+    .cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .cat-card { position:relative; border-radius:20px; overflow:hidden; height:460px; cursor:pointer; }
+    .cat-card:first-child { grid-row:span 2; height:auto; }
+    .cat-card img { width:100%; height:100%; object-fit:cover; transition:transform 0.7s cubic-bezier(.17,.67,.83,.67); display:block; }
+    .cat-card:hover img { transform:scale(1.08); }
+    .cat-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 60%); display:flex; flex-direction:column; justify-content:flex-end; padding:32px; }
+    .cat-tag { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+    .cat-overlay h3 { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:var(--white); margin-bottom:10px; }
+    .cat-overlay p { font-size:13px; color:rgba(232,224,208,.65); margin-bottom:20px; }
+    .cat-link { display:inline-flex; align-items:center; gap:8px; color:var(--gold); font-size:13px; font-weight:600; text-decoration:none; transform:translateY(10px); opacity:0; transition:all 0.4s; }
+    .cat-card:hover .cat-link { transform:none; opacity:1; }
+
+    .philosophy { padding:100px 80px; background:var(--card); border-top:1px solid var(--border); border-bottom:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .philosophy-visual { position:relative; }
+    .philosophy-visual img { width:100%; border-radius:20px; display:block; }
+    .philosophy-badge { position:absolute; bottom:-20px; right:-20px; width:120px; height:120px; background:var(--gold); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; box-shadow:0 10px 30px rgba(201,168,76,.4); }
+    .philosophy-badge span { font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--black); line-height:1; }
+    .philosophy-badge small { font-size:10px; letter-spacing:2px; color:rgba(0,0,0,.7); text-transform:uppercase; }
+    .philosophy-text .section-title { text-align:left; margin-bottom:30px; }
+    .philosophy-text p { color:var(--muted); font-size:15px; line-height:1.85; margin-bottom:16px; }
+    .philosophy-features { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:32px; }
+    .philo-feat { display:flex; align-items:flex-start; gap:14px; }
+    .philo-feat-icon { width:44px; height:44px; border-radius:12px; background:rgba(201,168,76,.1); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:16px; flex-shrink:0; }
+    .philo-feat-text strong { display:block; font-size:14px; color:var(--white); margin-bottom:4px; }
+    .philo-feat-text span { font-size:12px; color:var(--muted); }
+
+    .social-proof { padding:100px 80px; }
+    .social-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+
+    .insta-section { padding:80px 80px; background:var(--dark); }
+    .insta-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:50px; }
+    .insta-item { aspect-ratio:1; overflow:hidden; border-radius:12px; position:relative; }
+    .insta-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s; }
+    .insta-item:hover img { transform:scale(1.1); }
+    .insta-item .insta-overlay { position:absolute; inset:0; background:rgba(201,168,76,.7); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.3s; font-size:22px; color:white; }
+    .insta-item:hover .insta-overlay { opacity:1; }
+
+    .newsletter-strip { padding:80px; background:linear-gradient(135deg,#141414 0%,#1a1612 100%); border-top:1px solid var(--border); border-bottom:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .newsletter-text h2 { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:700; color:var(--white); margin-bottom:12px; }
+    .newsletter-text p { color:var(--muted); font-size:15px; }
+    .newsletter-form { display:flex; gap:12px; }
+    .newsletter-form input { flex:1; background:rgba(255,255,255,.05); border:1px solid var(--border); color:var(--text); padding:14px 20px; border-radius:40px; font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border-color 0.3s; }
+    .newsletter-form input:focus { border-color:var(--gold); }
+    .newsletter-form input::placeholder { color:var(--muted); }
+
+    @media(max-width:1024px){
+      .main-hero{padding:0 40px;} .categories,.philosophy,.social-proof,.insta-section,.newsletter-strip{padding:70px 40px;}
+      .cat-grid{grid-template-columns:1fr 1fr;} .cat-card:first-child{grid-row:auto;height:460px;}
+      .philosophy{grid-template-columns:1fr;} .newsletter-strip{grid-template-columns:1fr;gap:30px;}
+    }
+    @media(max-width:768px){
+      .main-hero{padding:0 24px;height:auto;padding-top:60px;padding-bottom:80px;min-height:90vh;}
+      .cat-grid{grid-template-columns:1fr;} .categories,.philosophy,.social-proof{padding:60px 24px;}
+      .social-grid{grid-template-columns:1fr;} .insta-grid{grid-template-columns:repeat(3,1fr);}
+      .newsletter-strip{padding:50px 24px;} .newsletter-form{flex-direction:column;}
+      .featured-strip{padding:18px 24px;flex-wrap:wrap;gap:16px;}
+    }
+  </style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<header>
+  <a href="index.html" class="logo">
+    <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#c9a84c" stroke-width="1.5"/><circle cx="16" cy="16" r="8" stroke="#c9a84c" stroke-width="1"/><line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+    ChronoVault
+  </a>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html">Blog</a>
+    <a href="social.html">Social</a>
+    <a href="contact.html">Contact</a>
+    <a href="email.html" class="nav-cta">Newsletter</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="heritage.html">Heritage</a>
+  <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="social.html">Social Media</a>
+  <a href="contact.html">Contact</a><a href="email.html">Newsletter</a>
+</div>
+
+<section class="main-hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">New Collection 2026</div>
+    <h1>Time,<br/><em>Perfected.</em></h1>
+    <p>Discover precision-crafted timepieces where heritage meets modern elegance — built for those who understand that time is the ultimate luxury.</p>
+    <div class="hero-actions">
+      <a href="collection.html" class="btn btn-gold"><i class="fas fa-watch"></i> Explore Collection</a>
+      <a href="heritage.html" class="btn btn-outline">Our Heritage</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<div class="featured-strip">
+  <span class="strip-label">Why ChronoVault</span>
+  <div class="strip-divider"></div>
+  <div class="strip-items">
+    <div class="strip-item"><i class="fas fa-shield-halved"></i> 5-Year Warranty</div>
+    <div class="strip-item"><i class="fas fa-truck"></i> Free Shipping India-Wide</div>
+    <div class="strip-item"><i class="fas fa-rotate-left"></i> 30-Day Returns</div>
+    <div class="strip-item"><i class="fas fa-award"></i> Certified Authenticity</div>
+    <div class="strip-item"><i class="fas fa-headset"></i> 24/7 Concierge</div>
+  </div>
+</div>
+
+<div class="stats-bar reveal">
+  <div class="stat-item"><div class="num counter" data-target="2400" data-suffix="+">0</div><p>Watches Sold</p></div>
+  <div class="stat-item"><div class="num counter" data-target="65" data-suffix="">0</div><p>Years of Heritage</p></div>
+  <div class="stat-item"><div class="num counter" data-target="98" data-suffix="%">0</div><p>Customer Satisfaction</p></div>
+  <div class="stat-item"><div class="num counter" data-target="42" data-suffix="">0</div><p>Exclusive Models</p></div>
+</div>
+
+<section class="categories">
+  <div class="section-title reveal">
+    <span class="label">Our Collections</span>
+    <h2>Crafted for <em>Every Moment</em></h2>
+    <p>From timeless classics to bold sport chronographs — find the watch that tells your story.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card reveal-left">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" alt="Classic Heritage">
+      <div class="cat-overlay"><span class="cat-tag">Timeless</span><h3>Classic Heritage</h3><p>Leather straps, refined dials, and the quiet confidence of tradition.</p><a href="collection.html" class="cat-link">Shop Classic <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+    <div class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800" alt="Sport Chronograph">
+      <div class="cat-overlay"><span class="cat-tag">Performance</span><h3>Sport Chronograph</h3><p>Built for speed, precision, and the thrill of every second.</p><a href="collection.html" class="cat-link">Shop Sport <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+    <div class="cat-card reveal-right">
+      <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800" alt="Midnight Edition">
+      <div class="cat-overlay"><span class="cat-tag">Exclusive</span><h3>Midnight Edition</h3><p>Dramatic black dials with luminous details for night owners.</p><a href="collection.html" class="cat-link">Shop Midnight <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+    <div class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=800" alt="Luxury Gold">
+      <div class="cat-overlay"><span class="cat-tag">Prestige</span><h3>Luxury Gold</h3><p>Gold accents, sapphire crystal, and uncompromising excellence.</p><a href="collection.html" class="cat-link">Shop Luxury <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy">
+  <div class="philosophy-visual reveal-left">
+    <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=800" alt="Craftsmanship"/>
+    <div class="philosophy-badge"><span>1958</span><small>Est.</small></div>
+  </div>
+  <div class="philosophy-text reveal-right">
+    <div class="section-title" style="text-align:left;margin-bottom:30px;">
+      <span class="label">Our Philosophy</span>
+      <h2>Beyond Time,<br/><em>Beyond Ordinary</em></h2>
+    </div>
+    <p>We believe a watch is more than an instrument of time — it is an expression of identity, a testament to ambition, and a legacy to be passed through generations.</p>
+    <p>Every ChronoVault piece is assembled by master artisans, guided by over six decades of watchmaking tradition. No shortcuts. No compromise.</p>
+    <div class="philosophy-features">
+      <div class="philo-feat"><div class="philo-feat-icon"><i class="fas fa-gem"></i></div><div class="philo-feat-text"><strong>Sapphire Crystal</strong><span>Scratch-resistant on every model</span></div></div>
+      <div class="philo-feat"><div class="philo-feat-icon"><i class="fas fa-gears"></i></div><div class="philo-feat-text"><strong>Swiss Movement</strong><span>Precision-engineered mechanics</span></div></div>
+      <div class="philo-feat"><div class="philo-feat-icon"><i class="fas fa-water"></i></div><div class="philo-feat-text"><strong>100m Water Resistance</strong><span>Built for every environment</span></div></div>
+      <div class="philo-feat"><div class="philo-feat-icon"><i class="fas fa-certificate"></i></div><div class="philo-feat-text"><strong>Certified Authentic</strong><span>Each piece individually certified</span></div></div>
+    </div>
+    <div style="margin-top:36px;"><a href="heritage.html" class="btn btn-gold">Discover Our Story</a></div>
+  </div>
+</section>
+
+<section class="social-proof">
+  <div class="section-title reveal">
+    <span class="label">Customer Stories</span>
+    <h2>Words of <em>Prestige</em></h2>
+  </div>
+  <div class="social-grid">
+    <div class="testimonial-card reveal"><div class="quote-icon">"</div><div class="stars">★★★★★</div><p>The Heritage Leather surpasses watches three times the price. An heirloom I'll pass to my son.</p><div class="testimonial-author"><img src="https://i.pravatar.cc/80?img=11" alt=""/><div><strong>Arjun Mehta</strong><span>Collector, Mumbai</span></div></div></div>
+    <div class="testimonial-card reveal"><div class="quote-icon">"</div><div class="stars">★★★★★</div><p>ChronoVault's Velocity Chrono matches Swiss brands at 5x the cost, beat for beat. Absolutely stunning.</p><div class="testimonial-author"><img src="https://i.pravatar.cc/80?img=32" alt=""/><div><strong>Priya Sharma</strong><span>Entrepreneur, Bangalore</span></div></div></div>
+    <div class="testimonial-card reveal"><div class="quote-icon">"</div><div class="stars">★★★★★</div><p>The Aurum Gold is a conversation piece at every event. The packaging alone made me feel like royalty.</p><div class="testimonial-author"><img src="https://i.pravatar.cc/80?img=57" alt=""/><div><strong>Rohan Kapoor</strong><span>Executive, Delhi</span></div></div></div>
+  </div>
+</section>
+
+<section class="insta-section">
+  <div class="section-title reveal">
+    <span class="label">Follow @ChronoVault</span>
+    <h2>Our <em>Social Gallery</em></h2>
+    <p>Join 48K+ followers on Instagram for daily inspiration and exclusive drops.</p>
+  </div>
+  <div class="insta-grid">
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300" alt=""/><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=300" alt=""/><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=300" alt=""/><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=300" alt=""/><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1511381939415-c1c9aee60d2a?w=300" alt=""/><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300" alt=""/><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div>
+  </div>
+  <div style="text-align:center;margin-top:40px;"><a href="social.html" class="btn btn-outline"><i class="fab fa-instagram"></i> View All Social Content</a></div>
+</section>
+
+<section class="newsletter-strip">
+  <div class="newsletter-text reveal-left">
+    <span style="display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">Exclusive Access</span>
+    <h2>Join the Inner Circle</h2>
+    <p>Be the first to hear about limited editions, private events, and stories crafted for true connoisseurs. No spam — only excellence.</p>
+  </div>
+  <div class="reveal-right">
+    <form class="newsletter-form">
+      <input type="email" placeholder="Enter your email address" required/>
+      <button type="submit" class="btn btn-gold">Subscribe</button>
+    </form>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px;"><i class="fas fa-lock" style="color:var(--gold);margin-right:6px;"></i>Your data is safe. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:block;">ChronoVault</a>
+      <p>Precision-crafted luxury watches for those who understand that time is the ultimate currency. Founded 1958, Mumbai, India.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="collection.html">Classic Heritage</a></li><li><a href="collection.html">Sport Chronograph</a></li><li><a href="collection.html">Luxury Edition</a></li><li><a href="collection.html">Midnight Series</a></li><li><a href="collection.html">Limited Editions</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="heritage.html">Our Heritage</a></li><li><a href="blog.html">Journal</a></li><li><a href="social.html">Social Media</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Customer Service</a></li><li><a href="#">Warranty Info</a></li><li><a href="#">Shipping Policy</a></li><li><a href="#">Return Policy</a></li><li><a href="mobile.html">Mobile Experience</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChronoVault Watches — All Rights Reserved</span>
+    <span>Crafted with precision in Mumbai, India</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

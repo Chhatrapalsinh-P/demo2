@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChronoVault | Social Media Marketing Strategy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .smm-hero{margin-top:76px;padding:100px 80px;background:linear-gradient(135deg,rgba(8,8,8,.95) 0%,rgba(20,16,10,.9) 100%),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600') center/cover;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+    .smm-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5vw,66px);color:var(--white);line-height:1.05;margin-bottom:18px;}
+    .smm-hero h1 em{color:var(--gold);font-style:italic;}
+    .smm-hero p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:28px;}
+    .platform-badges{display:flex;gap:12px;flex-wrap:wrap;}
+    .plat-badge{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;border:1px solid var(--border);font-size:13px;color:var(--text);}
+    .plat-badge i{font-size:16px;}
+    .smm-metrics{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;}
+    .smm-metrics h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:20px;}
+    .metric-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);}
+    .metric-row:last-child{border:none;}
+    .metric-label{font-size:13px;color:var(--muted);}
+    .metric-val{font-weight:700;color:var(--gold);}
+    .metric-bar{height:4px;background:rgba(201,168,76,.15);border-radius:2px;flex:1;margin:0 16px;position:relative;}
+    .metric-bar-fill{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:2px;}
+
+    .platforms-section{padding:100px 80px;}
+    .platforms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+    .platform-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;position:relative;overflow:hidden;transition:all 0.4s;}
+    .platform-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+    .platform-card.instagram::before{background:linear-gradient(90deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+    .platform-card.facebook::before{background:#1877f2;}
+    .platform-card.youtube::before{background:#ff0000;}
+    .platform-card.twitter::before{background:#1da1f2;}
+    .platform-card.pinterest::before{background:#e60023;}
+    .platform-card.whatsapp::before{background:#25d366;}
+    .platform-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.5);}
+    .platform-icon{font-size:32px;margin-bottom:16px;}
+    .platform-card.instagram .platform-icon{color:#e1306c;}
+    .platform-card.facebook .platform-icon{color:#1877f2;}
+    .platform-card.youtube .platform-icon{color:#ff0000;}
+    .platform-card.twitter .platform-icon{color:#1da1f2;}
+    .platform-card.pinterest .platform-icon{color:#e60023;}
+    .platform-card.whatsapp .platform-icon{color:#25d366;}
+    .platform-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--white);margin-bottom:10px;}
+    .platform-card .followers{font-size:28px;font-weight:700;color:var(--gold);font-family:'Bebas Neue',sans-serif;margin-bottom:6px;}
+    .platform-card p{font-size:13px;color:var(--muted);line-height:1.7;}
+    .platform-tag{position:absolute;top:20px;right:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,.1);padding:4px 10px;border-radius:20px;border:1px solid var(--border);}
+
+    .strategy-section{padding:100px 80px;background:var(--card);border-top:1px solid var(--border);}
+    .strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;}
+    .strategy-card{background:var(--dark);border:1px solid var(--border);border-radius:18px;padding:32px;display:flex;gap:20px;}
+    .strategy-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(201,168,76,.2);line-height:1;flex-shrink:0;}
+    .strategy-card h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:10px;}
+    .strategy-card p{font-size:13px;color:var(--muted);line-height:1.7;}
+
+    .influencer-section{padding:100px 80px;}
+    .influencer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px;}
+    .influencer-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;text-align:center;transition:all 0.4s;}
+    .influencer-card:hover{transform:translateY(-8px);border-color:rgba(201,168,76,.4);}
+    .influencer-card img{width:100%;height:200px;object-fit:cover;object-position:top;}
+    .influencer-card-body{padding:20px;}
+    .influencer-card h4{font-size:16px;color:var(--white);margin-bottom:4px;}
+    .influencer-card .handle{font-size:12px;color:var(--gold);margin-bottom:10px;}
+    .influencer-card p{font-size:12px;color:var(--muted);}
+    .infl-stats{display:flex;justify-content:center;gap:16px;margin-top:14px;}
+    .infl-stats span{font-size:11px;color:var(--muted);}
+    .infl-stats strong{display:block;font-size:14px;color:var(--white);}
+
+    .content-calendar{padding:100px 80px;background:var(--card);border-top:1px solid var(--border);}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:50px;}
+    .cal-day{background:var(--dark);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+    .cal-day .day-name{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+    .cal-day .day-content{font-size:11px;color:var(--text);line-height:1.5;}
+    .cal-day.active{border-color:var(--gold);background:rgba(201,168,76,.06);}
+    .cal-day.active .day-content{color:var(--gold);}
+    .cal-day .platform-dot{width:8px;height:8px;border-radius:50%;margin:4px auto 0;}
+
+    .tools-section{padding:100px 80px;}
+    .tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:50px;}
+    .tool-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;transition:all 0.3s;}
+    .tool-card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-4px);}
+    .tool-card .tool-icon{width:50px;height:50px;border-radius:14px;background:rgba(201,168,76,.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--gold);margin:0 auto 14px;}
+    .tool-card h4{font-size:14px;color:var(--white);margin-bottom:6px;}
+    .tool-card p{font-size:11px;color:var(--muted);}
+
+    @media(max-width:1024px){
+      .smm-hero{grid-template-columns:1fr;padding:70px 40px;}
+      .platforms-section,.strategy-section,.influencer-section,.content-calendar,.tools-section{padding:70px 40px;}
+      .platforms-grid{grid-template-columns:repeat(2,1fr);}
+      .influencer-grid{grid-template-columns:repeat(2,1fr);}
+      .tools-grid{grid-template-columns:repeat(3,1fr);}
+    }
+    @media(max-width:768px){
+      .smm-hero,.platforms-section,.strategy-section,.influencer-section,.tools-section,.content-calendar{padding:60px 24px;}
+      .platforms-grid,.strategy-grid,.influencer-grid{grid-template-columns:1fr;}
+      .tools-grid{grid-template-columns:repeat(2,1fr);}
+      .calendar-grid{grid-template-columns:repeat(4,1fr);}
+    }
+  </style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<header>
+  <a href="index.html" class="logo">
+    <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#c9a84c" stroke-width="1.5"/><circle cx="16" cy="16" r="8" stroke="#c9a84c" stroke-width="1"/><line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+    ChronoVault
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html">Blog</a>
+    <a href="social.html" class="active">Social</a>
+    <a href="contact.html">Contact</a>
+    <a href="email.html" class="nav-cta">Newsletter</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="heritage.html">Heritage</a>
+  <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="social.html">Social Media</a>
+  <a href="contact.html">Contact</a><a href="email.html">Newsletter</a>
+</div>
+
+<!-- HERO -->
+<section class="smm-hero">
+  <div class="reveal-left">
+    <span style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block;">Social Media Marketing</span>
+    <h1>Where <em>Luxury</em><br/>Meets Community</h1>
+    <p>ChronoVault's social media strategy connects over 125,000 watch enthusiasts across platforms — through authentic storytelling, influencer partnerships, and content that educates, inspires, and converts.</p>
+    <div class="platform-badges">
+      <div class="plat-badge"><i class="fab fa-instagram" style="color:#e1306c"></i> Instagram</div>
+      <div class="plat-badge"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</div>
+      <div class="plat-badge"><i class="fab fa-youtube" style="color:#ff0000"></i> YouTube</div>
+      <div class="plat-badge"><i class="fab fa-pinterest" style="color:#e60023"></i> Pinterest</div>
+      <div class="plat-badge"><i class="fab fa-twitter" style="color:#1da1f2"></i> Twitter</div>
+    </div>
+  </div>
+  <div class="smm-metrics reveal-right">
+    <h4>Live Performance Metrics</h4>
+    <div class="metric-row">
+      <span class="metric-label">Instagram Reach</span>
+      <div class="metric-bar"><div class="metric-bar-fill" style="width:82%"></div></div>
+      <span class="metric-val">82K</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">Engagement Rate</span>
+      <div class="metric-bar"><div class="metric-bar-fill" style="width:67%"></div></div>
+      <span class="metric-val">6.7%</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">YouTube Views</span>
+      <div class="metric-bar"><div class="metric-bar-fill" style="width:55%"></div></div>
+      <span class="metric-val">240K</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">Facebook Followers</span>
+      <div class="metric-bar"><div class="metric-bar-fill" style="width:40%"></div></div>
+      <span class="metric-val">28K</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">Monthly Conversions</span>
+      <div class="metric-bar"><div class="metric-bar-fill" style="width:29%"></div></div>
+      <span class="metric-val">3.2%</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item"><div class="num counter" data-target="125000" data-suffix="+">0</div><p>Total Followers</p></div>
+  <div class="stat-item"><div class="num counter" data-target="6" data-suffix=".7%">0</div><p>Engagement Rate</p></div>
+  <div class="stat-item"><div class="num counter" data-target="240" data-suffix="K+">0</div><p>YouTube Views</p></div>
+  <div class="stat-item"><div class="num counter" data-target="48" data-suffix="">0</div><p>Posts/Month</p></div>
+</div>
+
+<!-- PLATFORMS -->
+<section class="platforms-section">
+  <div class="section-title reveal">
+    <span class="label">Our Platforms</span>
+    <h2>Where We <em>Connect</em></h2>
+    <p>A multi-channel presence ensures ChronoVault reaches every segment of the luxury watch market.</p>
+  </div>
+  <div class="platforms-grid">
+    <div class="platform-card instagram reveal">
+      <span class="platform-tag">Primary</span>
+      <div class="platform-icon"><i class="fab fa-instagram"></i></div>
+      <div class="followers">48.2K</div>
+      <h3>Instagram</h3>
+      <p>Our primary visual channel — daily posts featuring watch photography, Reels, Stories, and behind-the-scenes content from our atelier. Promoted posts drive 60% of our online sales.</p>
+    </div>
+    <div class="platform-card youtube reveal">
+      <span class="platform-tag">Video</span>
+      <div class="platform-icon"><i class="fab fa-youtube"></i></div>
+      <div class="followers">12.4K</div>
+      <h3>YouTube</h3>
+      <p>Long-form video content covering watch reviews, craftsmanship documentaries, and collector's guides. Videos rank high in organic search, driving trust and discovery.</p>
+    </div>
+    <div class="platform-card facebook reveal">
+      <span class="platform-tag">Community</span>
+      <div class="platform-icon"><i class="fab fa-facebook"></i></div>
+      <div class="followers">28.1K</div>
+      <h3>Facebook</h3>
+      <p>Community building through groups, event promotion, and targeted paid advertising. Facebook Ads reach lookalike audiences based on our existing customer profiles.</p>
+    </div>
+    <div class="platform-card pinterest reveal">
+      <span class="platform-tag">Discovery</span>
+      <div class="platform-icon"><i class="fab fa-pinterest"></i></div>
+      <div class="followers">18.7K</div>
+      <h3>Pinterest</h3>
+      <p>Visual discovery platform for luxury lifestyle inspiration. Pins drive long-term organic traffic and serve as a digital lookbook for new customers in the consideration phase.</p>
+    </div>
+    <div class="platform-card twitter reveal">
+      <span class="platform-tag">Dialogue</span>
+      <div class="platform-icon"><i class="fab fa-twitter"></i></div>
+      <div class="followers">9.6K</div>
+      <h3>Twitter / X</h3>
+      <p>Real-time customer conversations, product announcements, and industry commentary. Twitter enables direct Social CRM — responding to questions and feedback publicly.</p>
+    </div>
+    <div class="platform-card whatsapp reveal">
+      <span class="platform-tag">Direct</span>
+      <div class="platform-icon"><i class="fab fa-whatsapp"></i></div>
+      <div class="followers">8.5K</div>
+      <h3>WhatsApp Business</h3>
+      <p>Personalised direct messaging for VIP customers. Broadcast lists deliver exclusive drops to our most loyal members. Order updates and post-purchase support through WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section class="strategy-section">
+  <div class="section-title reveal">
+    <span class="label">SMM Strategy</span>
+    <h2>Our <em>Digital Playbook</em></h2>
+    <p>Built on the principles of Omnichannel marketing — every touchpoint tells the same story.</p>
+  </div>
+  <div class="strategy-grid">
+    <div class="strategy-card reveal">
+      <div class="strategy-num">01</div>
+      <div>
+        <h4>Content Marketing</h4>
+        <p>High-value long-form articles (3000+ words), YouTube documentaries, and Instagram carousels educate our audience about watchmaking, builds expertise and trust. Content is king — and we treat it as such.</p>
+      </div>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">02</div>
+      <div>
+        <h4>Influencer Marketing</h4>
+        <p>Partnerships with micro-influencers (10K–100K followers) in the luxury lifestyle space. Their loyal fan base and niche authority deliver higher conversion rates than mass-market influencer campaigns.</p>
+      </div>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">03</div>
+      <div>
+        <h4>Video Marketing</h4>
+        <p>Short-form Reels (15–60 seconds) for brand awareness and long-form YouTube content for education. Videos are cross-published across all platforms and optimised for SEO with keyword-rich descriptions.</p>
+      </div>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">04</div>
+      <div>
+        <h4>Social Media Shopping</h4>
+        <p>Instagram Shopping and Facebook Catalogue integrate directly with our store. Users can purchase without leaving their social feed — reducing friction in the buyer journey from 5 steps to 2.</p>
+      </div>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">05</div>
+      <div>
+        <h4>Social CRM</h4>
+        <p>Every comment, DM, and mention is tracked through our social CRM. We respond within 2 hours on all platforms, turning social interactions into customer relationships and complaints into advocacy.</p>
+      </div>
+    </div>
+    <div class="strategy-card reveal">
+      <div class="strategy-num">06</div>
+      <div>
+        <h4>Paid Social (PPC)</h4>
+        <p>Facebook and Instagram paid campaigns target lookalike audiences, retarget website visitors, and run carousel ads featuring our best-selling models — all tracked through Meta Pixel for ROI measurement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFLUENCERS -->
+<section class="influencer-section">
+  <div class="section-title reveal">
+    <span class="label">Brand Ambassadors</span>
+    <h2>Voices That <em>Matter</em></h2>
+    <p>Our influencer network spans luxury lifestyle, fashion, and horology communities across India and globally.</p>
+  </div>
+  <div class="influencer-grid">
+    <div class="influencer-card reveal">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Influencer"/>
+      <div class="influencer-card-body">
+        <h4>Vikram Patel</h4>
+        <div class="handle">@vikramstyle</div>
+        <p>Luxury lifestyle influencer based in Mumbai</p>
+        <div class="infl-stats">
+          <div><strong>82K</strong><span>Followers</span></div>
+          <div><strong>7.2%</strong><span>Engagement</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="influencer-card reveal">
+      <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400" alt="Influencer"/>
+      <div class="influencer-card-body">
+        <h4>Ananya Rao</h4>
+        <div class="handle">@ananyaluxe</div>
+        <p>Fashion & accessories content creator</p>
+        <div class="infl-stats">
+          <div><strong>145K</strong><span>Followers</span></div>
+          <div><strong>5.8%</strong><span>Engagement</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="influencer-card reveal">
+      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" alt="Influencer"/>
+      <div class="influencer-card-body">
+        <h4>Kabir Singh</h4>
+        <div class="handle">@kabircollects</div>
+        <p>Watch collector & horology YouTuber</p>
+        <div class="infl-stats">
+          <div><strong>38K</strong><span>Followers</span></div>
+          <div><strong>9.4%</strong><span>Engagement</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="influencer-card reveal">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Influencer"/>
+      <div class="influencer-card-body">
+        <h4>Rohit Bose</h4>
+        <div class="handle">@rohitbose_style</div>
+        <p>Entrepreneur & business style curator</p>
+        <div class="infl-stats">
+          <div><strong>62K</strong><span>Followers</span></div>
+          <div><strong>6.1%</strong><span>Engagement</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:50px;">
+    <a href="contact.html" class="btn btn-outline"><i class="fas fa-handshake"></i> Partner With Us</a>
+  </div>
+</section>
+
+<!-- CONTENT CALENDAR -->
+<section class="content-calendar">
+  <div class="section-title reveal">
+    <span class="label">Content Strategy</span>
+    <h2>This Week's <em>Content Plan</em></h2>
+  </div>
+  <div class="calendar-grid reveal">
+    <div class="cal-day active">
+      <div class="day-name">Mon</div>
+      <div class="day-content">Reel: Watch Close-Up</div>
+      <div class="platform-dot" style="background:#e1306c;"></div>
+    </div>
+    <div class="cal-day">
+      <div class="day-name">Tue</div>
+      <div class="day-content">Blog: Collector's Guide</div>
+      <div class="platform-dot" style="background:var(--gold);"></div>
+    </div>
+    <div class="cal-day active">
+      <div class="day-name">Wed</div>
+      <div class="day-content">YouTube: Atelier Tour</div>
+      <div class="platform-dot" style="background:#ff0000;"></div>
+    </div>
+    <div class="cal-day">
+      <div class="day-name">Thu</div>
+      <div class="day-content">Instagram Story: Poll</div>
+      <div class="platform-dot" style="background:#e1306c;"></div>
+    </div>
+    <div class="cal-day active">
+      <div class="day-name">Fri</div>
+      <div class="day-content">Facebook: Limited Drop</div>
+      <div class="platform-dot" style="background:#1877f2;"></div>
+    </div>
+    <div class="cal-day">
+      <div class="day-name">Sat</div>
+      <div class="day-content">Pinterest: Style Board</div>
+      <div class="platform-dot" style="background:#e60023;"></div>
+    </div>
+    <div class="cal-day active">
+      <div class="day-name">Sun</div>
+      <div class="day-content">Email Newsletter</div>
+      <div class="platform-dot" style="background:var(--gold);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section">
+  <div class="section-title reveal">
+    <span class="label">Marketing Stack</span>
+    <h2>Tools That Power <em>Our Presence</em></h2>
+    <p>From scheduling to analytics — our digital marketing toolkit delivers precision and scale.</p>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-calendar"></i></div><h4>Hootsuite</h4><p>Multi-platform scheduling and team management</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-chart-line"></i></div><h4>HubSpot</h4><p>CRM, closed-loop reporting, and lead tracking</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-palette"></i></div><h4>Canva Pro</h4><p>Social graphics, templates, and brand assets</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-bolt"></i></div><h4>Buffer</h4><p>Optimal timing and cross-platform publishing</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-magnifying-glass-chart"></i></div><h4>Semrush</h4><p>SEO, PPC competitor analysis, keyword research</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-video"></i></div><h4>Adobe Premiere</h4><p>Professional video editing for YouTube & Reels</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-people-arrows"></i></div><h4>Sprout Social</h4><p>Social listening, engagement, and analytics</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-robot"></i></div><h4>IFTTT</h4><p>Automation: blog publish → auto-tweet</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-envelope-open-text"></i></div><h4>Mailchimp</h4><p>Email campaigns with segmentation & A/B tests</p></div>
+    <div class="tool-card reveal"><div class="tool-icon"><i class="fas fa-search"></i></div><h4>Google Analytics</h4><p>Traffic, conversions, and audience insights</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:block;">ChronoVault</a>
+      <p>Precision-crafted luxury watches for those who understand that time is the ultimate currency.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="collection.html">Classic Heritage</a></li><li><a href="collection.html">Sport Chronograph</a></li><li><a href="collection.html">Luxury Edition</a></li><li><a href="collection.html">Midnight Series</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="heritage.html">Our Heritage</a></li><li><a href="blog.html">Journal</a></li><li><a href="social.html">Social Media</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Customer Service</a></li><li><a href="#">Warranty Info</a></li><li><a href="#">Shipping Policy</a></li><li><a href="email.html">Newsletter</a></li><li><a href="mobile.html">Mobile Experience</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChronoVault Watches — All Rights Reserved</span>
+    <span>Crafted with precision in Mumbai, India</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script>
+  document.querySelectorAll('.freq-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

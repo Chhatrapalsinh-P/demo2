@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChronoVault | Our Heritage</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+.story{padding:100px 80px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;background:var(--dark);}
+.story h3{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--white);margin-bottom:16px;}
+.story h3 em{color:var(--gold);font-style:italic;}
+.story p{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:14px;}
+.story img{width:100%;border-radius:20px;box-shadow:var(--shadow);}
+.timeline-section{padding:100px 80px;}
+.timeline{position:relative;max-width:760px;margin:50px auto 0;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--border);transform:translateX(-50%);}
+.tl-item{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:50px;align-items:center;}
+.tl-item:nth-child(even) .tl-content{grid-column:2;}
+.tl-item:nth-child(even) .tl-year{grid-column:1;grid-row:1;text-align:right;}
+.tl-year{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--gold);line-height:1;}
+.tl-content{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;}
+.tl-content h4{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:8px;}
+.tl-content p{font-size:13px;color:var(--muted);}
+.heritage-watches{padding:100px 80px;background:var(--card);border-top:1px solid var(--border);}
+.watch-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px;}
+@media(max-width:1024px){.story{grid-template-columns:1fr;padding:70px 40px;}.timeline-section,.heritage-watches{padding:70px 40px;}.timeline::before{left:20px;}.tl-item{grid-template-columns:1fr;}.tl-item:nth-child(even) .tl-content,.tl-item:nth-child(even) .tl-year{grid-column:1;grid-row:auto;text-align:left;}.watch-row{grid-template-columns:1fr;}}
+@media(max-width:768px){.story{padding:60px 24px;}.heritage-watches,.timeline-section{padding:60px 24px;}}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<header>
+  <a href="index.html" class="logo">
+    <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#c9a84c" stroke-width="1.5"/><circle cx="16" cy="16" r="8" stroke="#c9a84c" stroke-width="1"/><line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+    ChronoVault
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="heritage.html" class="active">Heritage</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html">Blog</a>
+    <a href="social.html">Social</a>
+    <a href="contact.html">Contact</a>
+    <a href="email.html" class="nav-cta">Newsletter</a>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="collection.html">Collection</a><a href="heritage.html" class="active">Heritage</a>
+  <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="social.html">Social Media</a>
+  <a href="contact.html">Contact</a><a href="email.html">Newsletter</a>
+</div>
+
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1511381939415-c1c9aee60d2a?w=1600');margin-top:76px;">
+  <div class="page-hero-content">
+    <h2>Our <em>Heritage</em></h2>
+    <p>A legacy of precision crafted through six decades</p>
+  </div>
+</section>
+
+<section class="story">
+  <div class="reveal-left">
+    <h3>Born From <em>Tradition</em></h3>
+    <p>Founded in 1958, ChronoVault began as a small atelier in Mumbai dedicated to mechanical excellence. Each watch was assembled by hand, guided by patience, skill, and deep respect for time-honored craftsmanship.</p>
+    <p>Today, our heritage lives on through designs inspired by the golden age of watchmaking — refined, purposeful, and built to endure. We believe that true luxury is not loud. It is felt.</p>
+    <a href="collection.html" class="btn btn-gold" style="margin-top:20px;">Explore the Collection</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1556228724-4fda3dfe2a9b?w=800" alt="Atelier" class="reveal-right"/>
+</section>
+
+<section class="heritage-watches">
+  <div class="section-title reveal">
+    <span class="label">Heritage Line</span>
+    <h2>Watches That <em>Defined Eras</em></h2>
+  </div>
+  <div class="watch-row">
+    <div class="watch-card reveal">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Heritage 1958">
+      <div class="watch-card-body">
+        <span class="watch-tag tag-classic">Est. 1958</span>
+        <h3>Heritage 1958</h3>
+        <p>Classic leather strap with domed crystal and vintage numerals.</p>
+        <div class="watch-price">₹24,999</div>
+        <div class="watch-card-actions"><a href="collection.html" class="btn btn-gold btn-sm">View Model</a></div>
+      </div>
+    </div>
+    <div class="watch-card reveal">
+      <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600" alt="Manual Classic">
+      <div class="watch-card-body">
+        <span class="watch-tag tag-classic">Est. 1965</span>
+        <h3>Manual Classic</h3>
+        <p>Hand-wound movement celebrating pure mechanical craftsmanship.</p>
+        <div class="watch-price">₹31,999</div>
+        <div class="watch-card-actions"><a href="collection.html" class="btn btn-gold btn-sm">View Model</a></div>
+      </div>
+    </div>
+    <div class="watch-card reveal">
+      <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600" alt="Aurum Legacy">
+      <div class="watch-card-body">
+        <span class="watch-tag tag-luxury">Est. 1972</span>
+        <h3>Aurum Legacy</h3>
+        <p>Gold-toned case with heritage dial and sapphire crystal.</p>
+        <div class="watch-price">₹58,999</div>
+        <div class="watch-card-actions"><a href="collection.html" class="btn btn-gold btn-sm">View Model</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section">
+  <div class="section-title reveal">
+    <span class="label">Our Story</span>
+    <h2>Moments That <em>Shaped Time</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-year">1958</div>
+      <div class="tl-content"><h4>The Beginning</h4><p>ChronoVault founded as a small mechanical watch atelier in Mumbai by master craftsman Ramesh Varma.</p></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">1965</div>
+      <div class="tl-content"><h4>First Heritage Series</h4><p>Launch of the hand-wound Heritage series, establishing ChronoVault's reputation for mechanical purity.</p></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">1972</div>
+      <div class="tl-content"><h4>Gold Era</h4><p>Introduction of gold-accented legacy watches, worn by industrialists and statesmen across India.</p></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2005</div>
+      <div class="tl-content"><h4>Modern Revival</h4><p>Third-generation revival of classic designs with Swiss movements and modern water-resistance standards.</p></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2026</div>
+      <div class="tl-content"><h4>Digital Expansion</h4><p>ChronoVault launches digital-first marketing, reaching 48,000+ global followers and a new online boutique.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:block;">ChronoVault</a>
+      <p>Precision-crafted luxury watches for those who understand that time is the ultimate currency.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="collection.html">Classic Heritage</a></li><li><a href="collection.html">Sport Chronograph</a></li><li><a href="collection.html">Luxury Edition</a></li><li><a href="collection.html">Midnight Series</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="heritage.html">Our Heritage</a></li><li><a href="blog.html">Journal</a></li><li><a href="social.html">Social Media</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Customer Service</a></li><li><a href="#">Warranty Info</a></li><li><a href="#">Shipping Policy</a></li><li><a href="email.html">Newsletter</a></li><li><a href="mobile.html">Mobile Experience</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ChronoVault Watches — All Rights Reserved</span>
+    <span>Crafted with precision in Mumbai, India</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
